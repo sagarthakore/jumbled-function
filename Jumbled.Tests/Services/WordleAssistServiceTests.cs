@@ -70,6 +70,17 @@ public class WordleAssistServiceTests(WordleAssistServiceFixture fixture) : ICla
     }
 
     [Fact]
+    public void GetWordGuess_WordListHasContractions_ReturnsOnlyLetterWords()
+    {
+        var request = new WordleAssistRequest("you__");
+        var result = _wordleAssistService.GetWordGuess(request);
+
+        Assert.NotEmpty(result);
+        Assert.DoesNotContain("you'd", result);
+        Assert.All(result, w => Assert.True(w.All(char.IsAsciiLetterLower), w));
+    }
+
+    [Fact]
     public void GetWordGuess_WordsDontExist_GetEmptyArray()
     {
         var request = new WordleAssistRequest("kl__fd__h_la");
